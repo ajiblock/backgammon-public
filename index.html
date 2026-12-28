@@ -50,6 +50,21 @@ p { margin: 0 0 14px; }
   .stage { margin: 0; }
 }
 
+.review { background: var(--paper); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 32px clamp(32px, 4vw, 60px); align-items: center; }
+@media (min-width: 960px) { .review { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); } .review .board { order: -1; } }
+.review p { color: var(--body); margin: 16px 0 0; }
+.review .pick { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; }
+.review .arrow { fill: none; stroke: #fff; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+.review .arrow + .arrow { stroke: var(--ink); stroke-width: 11; }
+.review .long { stroke-dasharray: 1; animation: draw .7s cubic-bezier(.4, 0, .2, 1); }
+.review .head { animation: show .2s .55s backwards; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes show { from { opacity: 0; } }
+.chance { margin-top: 18px; font-weight: 600; }
+.chance div { height: 16px; border-radius: 8px; background: #fff; border: 2px solid var(--ink); overflow: hidden; margin-top: 8px; }
+.chance i { display: block; height: 100%; background: var(--ink); transform-origin: left; transition: transform .7s cubic-bezier(.4, 0, .2, 1); }
+.review .label { display: inline-block; margin-top: 22px; padding: 6px 14px; border-radius: 99px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 600; }
+
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 32px 40px; margin: 36px 0 0; }
 .facts div { border-top: 2px solid var(--ink); padding-top: 14px; }
 .facts dt { font-weight: 700; font-size: 21px; letter-spacing: -.015em; }
@@ -102,6 +117,20 @@ footer a { margin-right: 24px; display: inline-block; padding: 10px 0; }
 </header>
 
 <main>
+<section class="band review" id="review">
+  <div>
+    <h2>See your biggest mistake</h2>
+    <p>After a game against the computer, the app shows you the move that cost you the most, the better move, and what it did to your chance of winning. Then you can go through the rest.</p>
+    <div class="pick" id="moves">
+      <button type="button" aria-pressed="true">Your move</button>
+      <button type="button" aria-pressed="false">Better move</button>
+    </div>
+    <div class="chance"><span id="chance">Chance of winning after 13/7: 58%</span><div><i id="bar" style="transform: scaleX(.58)"></i></div></div>
+    <span class="label">New in version 6.5, with the Expert purchase</span>
+  </div>
+  <svg class="board" id="lesson" viewBox="0 0 1480 1000" role="img" aria-label="White has rolled 4 and 2. The move played runs one checker from the 13-point to the 7-point. The better move hits on the 4-point with checkers from the 8-point and the 6-point."></svg>
+</section>
+
 <section class="band">
   <h2>What you get</h2>
   <dl class="facts">
@@ -149,10 +178,13 @@ footer a { margin-right: 24px; display: inline-block; padding: 10px 0; }
   <p>Yes. Games against the computer and games with two players on one device work without internet. Only online games need a connection.</p>
 
   <h3>Is it really free?</h3>
-  <p>Yes. Easy, Medium, online games, two-player games and all three boards are free, with no limit on games. The only thing for sale is the Expert opponent, a one-time purchase. The App Store shows the price in your currency.</p>
+  <p>Yes. Easy, Medium, online games, two-player games and all three boards are free, with no limit on games. The only thing for sale is Expert, a one-time purchase that adds the Expert opponent and, from version 6.5, the review of your mistakes. The App Store shows the price in your currency.</p>
 
   <h3>How strong is the computer?</h3>
   <p>Easy suits beginners and Medium suits casual players. Expert is built on the open source <a href="https://github.com/carsten-wenderdel/wildbg">wildbg</a> neural networks and plays at near-expert strength, including when to offer and accept the doubling cube.</p>
+
+  <h3>Can the app help me play better?</h3>
+  <p>Yes. From version 6.5, Expert includes a review of your mistakes after every game against the computer, on any level. For each one you see your move, the better move and how much your chance of winning changed. In the free levels, the app marks the checkers you can move and shows where they can go.</p>
 
   <h3>Are the dice fair?</h3>
   <p>Yes. Both sides roll with the same random numbers, and the computer never sees the next roll.</p>
@@ -292,6 +324,37 @@ footer a { margin-right: 24px; display: inline-block; padding: 10px 0; }
     }
   };
   play();
+
+  // The review: a 4-2 from the app, with the winning chances its Expert network gives for each move.
+  const LESSON = [-1, 0, 0, -1, 2, 4, 0, 3, 0, 0, 0, -4, 4, 0, 0, -1, -3, 0, -5, 2, 0, 0, 0, 0];
+  const MOVES = [{ name: '13/7', chance: 58, paths: [[13, 7]] }, { name: '8/4* 6/4', chance: 72, paths: [[8, 4], [6, 4]] }];
+  const lesson = document.getElementById('lesson'), choices = [...document.querySelectorAll('#moves button')];
+  const { layer: lessonLayer } = setUp(lesson, LESSON);
+  lessonLayer.insertAdjacentHTML('beforebegin', die(W / 2 - 92, 4) + die(W / 2 + 92, 2));
+  lessonLayer.insertAdjacentHTML('afterend', '<g></g>');
+  const arrows = lesson.lastElementChild;
+  let choice = -1, tried = still, reading = false;
+  const choose = (k) => {
+    choice = k;
+    const { name, chance, paths } = MOVES[k];
+    arrows.innerHTML = paths.map(([from, to], i) => {
+      const last = Math.abs(LESSON[from - 1]) - 1, [x1, y1] = spot(from, last, last + 1), [x2, y2] = spot(to, LESSON[to - 1] ? 1 : 0, 2);
+      const down = from > 12, end = [x2 + (paths.length > 1 ? (i ? 18 : -18) : 0), y2 + (down ? -20 : 14)];
+      const bend = down ? [x1 + (x2 - x1) * .85, y1 + 90] : [(x1 + x2) / 2 + 40, Math.min(y1, y2) - 130];
+      const angle = Math.atan2(end[1] - bend[1], end[0] - bend[0]);
+      const wing = (turn) => `${end[0] - Math.cos(angle + turn) * 40} ${end[1] - Math.sin(angle + turn) * 40}`;
+      const line = `M${x1 + (down ? 34 : 14)} ${y1 + (down ? 16 : -44)}Q${bend} ${end}`, head = `M${wing(.6)}L${end}L${wing(-.6)}`;
+      return ['', ''].map(() => `<g class="arrow"><path class="long" pathLength="1" d="${line}"/><path class="head" d="${head}"/></g>`).join('');
+    }).join('');
+    choices.forEach((button, i) => button.setAttribute('aria-pressed', i === k));
+    document.getElementById('chance').textContent = `Chance of winning after ${name}: ${chance}%`;
+    document.getElementById('bar').style.transform = `scaleX(${chance / 100})`;
+  };
+  choices.forEach((button, k) => { button.onclick = () => { tried = true; choose(k); }; });
+  choose(0);
+  setInterval(() => { if (reading && !tried && !document.hidden) choose(1 - choice); }, 4000);
+  const lessonWatch = new IntersectionObserver(([seen]) => { reading = seen.isIntersecting; }, { threshold: .5 });
+  lessonWatch.observe(lesson);
 
   // The three boards: wipe to the next one every few seconds until someone picks one.
   const looks = document.getElementById('looks'), buttons = [...document.querySelectorAll('#pick button')];
