@@ -13,59 +13,92 @@
 <meta property="og:url" content="https://ajiblock.github.io/backgammon-public/">
 <meta property="og:image" content="https://ajiblock.github.io/backgammon-public/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="images/icon.png">
 <style>
-:root { --felt: #1f4724; --felt-deep: #16361b; --wood: #2b1d12; --gold: #ffd64d; --cream: #f7f1e6; --ink: #211a13; --soft: #5d5145; --line: #ddd2c0; }
+:root { color-scheme: light; --ink: #000; --body: #333; --soft: #5c5c5c; --dark: #262626; --light: #bfbfbf; --paper: #f2f2f2; --line: #d0d0d0; --edge: max(20px, calc((100vw - 1224px) / 2)); }
 * { box-sizing: border-box; min-width: 0; }
-body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-img { display: block; max-width: 100%; height: auto; }
-a { color: #1d5c27; }
-h1, h2, h3 { line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(36px, 6vw, 60px); }
-h2 { font-size: clamp(27px, 3.6vw, 38px); margin-bottom: 20px; }
-h3 { font-size: 20px; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(38px, 6.4vw, 68px); }
+h2 { font-size: clamp(29px, 4vw, 44px); }
+h3 { font-size: 21px; letter-spacing: -.015em; }
 p { margin: 0 0 14px; }
-.band { padding: clamp(44px, 7vw, 88px) max(20px, calc((100vw - 1080px) / 2)); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.band { padding: clamp(52px, 7vw, 96px) var(--edge); }
 
-.top { background: radial-gradient(circle at 50% 30%, #28592e, var(--felt) 45%, var(--felt-deep)); color: #fff; text-align: center; padding-bottom: 0; }
-.top p { font-size: clamp(18px, 2.2vw, 22px); max-width: 34em; margin: 18px auto 28px; color: #e6efe4; }
-.get { display: inline-block; background: var(--gold); color: #231a08; font-weight: 700; font-size: 18px; padding: 14px 28px; border-radius: 14px; text-decoration: none; }
-.get:hover { background: #ffe07a; }
-.get:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px var(--wood); }
-.small { text-wrap: balance; font-size: 15px !important; margin-top: 12px !important; opacity: .85; }
-.board { margin: 12px auto 0; max-width: 980px; border: 10px solid var(--wood); border-bottom: 0; border-radius: 26px 26px 0 0; overflow: hidden; }
-.board img { width: 100%; }
+.top { text-align: center; padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(28px, 4vw, 48px); }
+.top p { font-size: clamp(18px, 2vw, 21px); max-width: 33em; margin: 18px auto 26px; color: var(--body); text-wrap: balance; }
+.get { display: inline-block; background: var(--ink); color: #fff; font-weight: 600; font-size: 18px; padding: 14px 28px; border-radius: 12px; text-decoration: none; transition: transform .15s, background .15s; }
+.get:hover { background: #333; }
+.get:active { transform: scale(.97); }
+.top .small { font-size: 15px; margin: 14px auto 0; color: var(--soft); }
+.stage { margin: clamp(28px, 4vw, 44px) auto 0; }
+.board { width: 100%; aspect-ratio: 1480 / 1000; transition: opacity .4s; }
+.board .c { transition: transform .55s cubic-bezier(.45, .05, .25, 1); }
+.board .roll { transform-box: fill-box; transform-origin: center; animation: roll .55s cubic-bezier(.2, .7, .3, 1); }
+@keyframes roll { from { transform: rotate(-230deg) scale(.72); } }
+.under { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; font-size: 15px; color: var(--soft); }
+.under button { font: inherit; font-weight: 600; color: var(--ink); background: none; border: 0; min-height: 44px; padding: 0 10px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px 40px; margin: 0; }
-.facts dt { font-weight: 700; font-size: 20px; }
-.facts dd { margin: 4px 0 0; color: var(--soft); }
+@media (min-width: 960px) {
+  .top { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); align-items: center; gap: clamp(32px, 4vw, 60px); text-align: left; }
+  .top p, .top .small { margin-inline: 0; }
+  .top h1 { font-size: clamp(44px, 4.9vw, 64px); }
+  .stage { margin: 0; }
+}
 
-.levels { background: var(--wood); color: #f3eadb; }
-.levels .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; }
-.levels h3 { color: var(--gold); margin-bottom: 8px; }
-.levels p { color: #dccfbb; margin: 0; }
-.levels .note { margin-top: 32px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 32px 40px; margin: 36px 0 0; }
+.facts div { border-top: 2px solid var(--ink); padding-top: 14px; }
+.facts dt { font-weight: 700; font-size: 21px; letter-spacing: -.015em; }
+.facts dd { margin: 6px 0 0; color: var(--body); }
 
-.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; margin: 28px 0 0; padding: 0; }
-.themes figure { margin: 0; }
-.themes img { border-radius: 14px; box-shadow: 0 1px 0 rgba(0, 0, 0, .25), 0 8px 20px rgba(43, 29, 18, .18); }
-.themes figcaption { margin-top: 10px; color: var(--soft); font-size: 16px; }
+.levels { background: #141414; color: #fff; }
+.levels .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 40px; margin-top: 36px; }
+.levels svg { width: 150px; margin-bottom: 18px; }
+.levels p { color: #d2d2d2; margin: 8px 0 0; }
+.levels .note { margin-top: 40px; }
+.js .levels circle { animation: drop .5s cubic-bezier(.3, 1.35, .5, 1) both paused; animation-delay: calc(var(--i) * .13s); }
+.js .levels.seen circle { animation-play-state: running; }
+@keyframes drop { from { opacity: 0; transform: translateY(-70px); } }
 
-.faq { background: #fffaf0; border-top: 1px solid var(--line); }
-.faq div { max-width: 760px; }
-.faq h3 { margin: 28px 0 8px; }
-footer { background: var(--felt-deep); color: #d5e2d3; padding: 28px max(20px, calc((100vw - 1080px) / 2)); font-size: 15px; }
-footer a { color: #fff; margin-right: 20px; display: inline-block; padding: 8px 0; }
+.looks { position: relative; margin-top: 28px; overflow: hidden; border-radius: 16px; border: 2px solid var(--line); background: #fff; aspect-ratio: 1600 / 736; }
+.looks img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.looks .on { animation: wipe .7s cubic-bezier(.6, 0, .2, 1); }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.pick button { font: inherit; font-weight: 600; line-height: 1.25; min-height: 48px; padding: 6px 10px; border-radius: 12px; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+.pick button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.says { margin: 14px 0 0; color: var(--body); min-height: 1.6em; }
+
+.faq { background: var(--paper); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px 56px; }
+.faq > div { grid-column: span 1; }
+@media (min-width: 860px) { .faq { grid-template-columns: 1fr 2fr; } .faq h2 { position: sticky; top: 40px; } }
+.faq h3 { margin: 0 0 8px; }
+.faq p { color: var(--body); margin-bottom: 30px; }
+footer { background: #141414; color: #fff; padding: 28px var(--edge); font-size: 16px; }
+footer a { margin-right: 24px; display: inline-block; padding: 10px 0; }
+.levels :focus-visible, footer :focus-visible { outline-color: #fff; }
+@media (prefers-reduced-motion: reduce) { *, .js .levels circle { animation: none !important; transition: none !important; } }
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
 <header class="band top">
+  <div>
   <h1>Backgammon, without the ads</h1>
   <p>A backgammon app for iPhone and iPad. Play the computer for free, even offline, or play a friend online or on one device.</p>
   <a class="get" href="https://apps.apple.com/app/id6761034334">Download on the App Store</a>
   <p class="small">Free. For iPhone and iPad with iOS 17 or later. In 14 languages.</p>
-  <div class="board"><img src="images/board-walnut.jpg" width="1600" height="736" alt="A game of backgammon in the app: a green felt board with wooden points, white and black checkers, and the dice showing 6 and 3"></div>
+  </div>
+  <div class="stage">
+    <svg class="board" id="game" viewBox="0 0 1480 1000" role="img" aria-label="A game of backgammon being played on the app's black and white E-Ink board"></svg>
+    <noscript><img src="images/board-eink.jpg" width="1600" height="736" alt="The E-Ink board in the app"></noscript>
+    <div class="under"><span>A sample game, Expert against Expert</span><button id="pause" type="button">Pause</button></div>
+  </div>
 </header>
 
 <main>
@@ -84,26 +117,31 @@ footer a { color: #fff; margin-right: 20px; display: inline-block; padding: 8px 
 <section class="band levels">
   <h2>Three computer opponents</h2>
   <div class="row">
-    <div><h3>Easy</h3><p>Relaxed, and it makes mistakes. Start here if you are learning the game.</p></div>
-    <div><h3>Medium</h3><p>A real challenge for most casual players. Free, for as many games as you like.</p></div>
-    <div><h3>Expert</h3><p>A neural network that plays at near-expert strength and knows when to double. In our own test of 200 games it beat Medium more than 80% of the time.</p></div>
+    <div><svg viewBox="0 0 150 240" aria-hidden="true"><path d="M20 0H130L75 238Z" fill="#4d4d4d"/><circle style="--i:0" cx="75" cy="33" r="27" fill="#fff" stroke="#8c8c8c" stroke-width="3"/></svg><h3>Easy</h3><p>Relaxed, and it makes mistakes. Start here if you are learning the game.</p></div>
+    <div><svg viewBox="0 0 150 240" aria-hidden="true"><path d="M20 0H130L75 238Z" fill="#4d4d4d"/><circle style="--i:0" cx="75" cy="33" r="27" fill="#fff" stroke="#8c8c8c" stroke-width="3"/><circle style="--i:1" cx="75" cy="75" r="27" fill="#fff" stroke="#8c8c8c" stroke-width="3"/><circle style="--i:2" cx="75" cy="117" r="27" fill="#fff" stroke="#8c8c8c" stroke-width="3"/></svg><h3>Medium</h3><p>A real challenge for most casual players. Free, for as many games as you like.</p></div>
+    <div><svg viewBox="0 0 150 240" aria-hidden="true"><path d="M20 0H130L75 238Z" fill="#4d4d4d"/><circle style="--i:0" cx="75" cy="33" r="27" fill="#fff" stroke="#8c8c8c" stroke-width="3"/><circle style="--i:1" cx="75" cy="75" r="27" fill="#fff" stroke="#8c8c8c" stroke-width="3"/><circle style="--i:2" cx="75" cy="117" r="27" fill="#fff" stroke="#8c8c8c" stroke-width="3"/><circle style="--i:3" cx="75" cy="159" r="27" fill="#fff" stroke="#8c8c8c" stroke-width="3"/><circle style="--i:4" cx="75" cy="201" r="27" fill="#fff" stroke="#8c8c8c" stroke-width="3"/></svg><h3>Expert</h3><p>A neural network that plays at near-expert strength and knows when to double. In our own test of 200 games it beat Medium more than 80% of the time.</p></div>
   </div>
   <p class="note">Expert is a one-time purchase, not a subscription. You can play Expert games free before you decide.</p>
 </section>
 
 <section class="band">
   <h2>Three boards, all free</h2>
-  <div class="themes">
-    <figure><img src="images/board-walnut-small.jpg" width="800" height="368" loading="lazy" alt="The Dark Walnut board"><figcaption>Dark Walnut: wood tones, 3D checkers and green felt</figcaption></figure>
-    <figure><img src="images/board-classic-small.jpg" width="800" height="368" loading="lazy" alt="The Classic board"><figcaption>Classic: the traditional red and cream board</figcaption></figure>
-    <figure><img src="images/board-eink-small.jpg" width="800" height="368" loading="lazy" alt="The E-Ink board"><figcaption>E-Ink: clean black and white</figcaption></figure>
+  <div class="looks" id="looks">
+    <img src="images/board-walnut.jpg" width="1600" height="736" loading="lazy" alt="The Dark Walnut board">
+    <img src="images/board-classic.jpg" width="1600" height="736" loading="lazy" alt="The Classic board">
+    <img src="images/board-eink.jpg" width="1600" height="736" loading="lazy" alt="The E-Ink board">
   </div>
+  <div class="pick" id="pick">
+    <button type="button" aria-pressed="true" data-says="Clean black and white. This is the one the app starts with.">E-Ink</button>
+    <button type="button" aria-pressed="false" data-says="The traditional red and cream board.">Classic</button>
+    <button type="button" aria-pressed="false" data-says="Wood tones, 3D checkers and green felt.">Dark Walnut</button>
+  </div>
+  <p class="says" id="says">Clean black and white. This is the one the app starts with.</p>
 </section>
 
 <section class="band faq">
+  <div><h2>Questions</h2></div>
   <div>
-  <h2>Questions</h2>
-
   <h3>Is there a backgammon app for iPhone with no ads?</h3>
   <p>Yes. Backgammon AI: vs Computer has no ads at all, in the free levels or the paid one.</p>
 
@@ -153,6 +191,129 @@ footer a { color: #fff; margin-right: 20px; display: inline-block; padding: 8px 
   "description": "A backgammon app for iPhone and iPad with no ads and no subscription. Play the computer for free, even offline, or play a friend online or on one device.",
   "inLanguage": ["en", "es", "de", "fr", "it", "pt-BR", "ru", "el", "tr", "hi", "th", "ja", "ko", "zh-Hans"],
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script>
+{
+  // The board is drawn like the app's E-Ink theme. White moves 24 to 1, black 1 to 24; 25 and 0 are their places on the bar.
+  const W = 1480, H = 1000, F = 14, TRAY = 58, BAR = 64, P = 106, R = 43, TRI = 400;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const colX = (n) => { const c = n <= 12 ? 12 - n : n - 13; return F + TRAY + c * P + (c > 5 ? BAR : 0) + P / 2; };
+  const spot = (n, i, count) => {
+    if (n === 0 || n === 25) return [W / 2, n ? H - F - 40 - i * 52 : F + 40 + i * 52, .65];
+    const inset = F + 8 + R + i * Math.min(78, 312 / Math.max(1, count - 1));
+    return [colX(n), n > 12 ? inset : H - inset, 1];
+  };
+  const field = () => {
+    let out = `<rect width="${W}" height="${H}" rx="16" fill="#4d4d4d"/><rect x="${F}" y="${F}" width="${W - 2 * F}" height="${H - 2 * F}" fill="#ebebeb"/>
+      <rect x="${F + TRAY}" y="${F}" width="${12 * P + BAR}" height="${H - 2 * F}" fill="#fff"/><rect x="${W / 2 - BAR / 2}" y="${F}" width="${BAR}" height="${H - 2 * F}" fill="#f2f2f2"/>`;
+    for (let n = 1; n < 25; n++) {
+      const x = colX(n), base = n > 12 ? F : H - F, tip = n > 12 ? F + TRI : H - F - TRI;
+      out += `<path d="M${x - P / 2} ${base}H${x + P / 2}L${x} ${tip}Z" fill="${n % 2 ? '#bfbfbf' : '#262626'}"/>`;
+    }
+    return out;
+  };
+  const checker = (white) => `<circle r="${R - 3}" fill="${white ? '#fff' : '#1a1a1a'}" stroke="${white ? '#4d4d4d' : '#8c8c8c'}" stroke-width="5"/>`;
+
+  // Puts checkers on a board: points holds a count per point, positive for white.
+  const setUp = (svg, points) => {
+    svg.innerHTML = field() + '<g></g>';
+    const layer = svg.lastElementChild, stacks = Array.from({ length: 26 }, () => []);
+    points.forEach((count, i) => {
+      for (let k = 0; k < Math.abs(count); k++) {
+        const el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        el.setAttribute('class', 'c');
+        el.innerHTML = checker(count > 0);
+        layer.append(el);
+        stacks[i + 1].push({ el, white: count > 0 });
+      }
+    });
+    const place = (n) => stacks[n].forEach((c, i) => {
+      const [x, y, size] = spot(n, i, stacks[n].length);
+      c.el.style.transform = `translate(${x}px, ${y}px) scale(${size})`;
+    });
+    stacks.forEach((_, n) => place(n));
+    const move = (from, to) => {
+      const c = stacks[from].pop(), there = stacks[to];
+      layer.append(c.el);
+      c.el.getBoundingClientRect(); // so that the slide starts from where it was
+      if (there.length === 1 && there[0].white !== c.white) {
+        const home = c.white ? 0 : 25;
+        stacks[home].push(there.pop());
+        setTimeout(() => place(home), still ? 0 : 380);
+      }
+      there.push(c);
+      place(from);
+      place(to);
+    };
+    return { layer, move };
+  };
+
+  const PIPS = { 1: [4], 2: [2, 6], 3: [2, 4, 6], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  const die = (x, value) => `<g transform="translate(${x} ${H / 2})"><g class="roll"><rect x="-52" y="-52" width="104" height="104" rx="16" fill="#fff" stroke="#4d4d4d" stroke-width="5"/>${
+    PIPS[value].map((p) => `<circle cx="${(p % 3 - 1) * 28}" cy="${(Math.floor(p / 3) - 1) * 28}" r="9.5"/>`).join('')}</g></g>`;
+
+  // Ten turns the Expert network chose for both sides.
+  const START = [-2, 0, 0, 0, 0, 5, 0, 3, 0, 0, 0, -5, 5, 0, 0, 0, -3, 0, -5, 0, 0, 0, 0, 2];
+  const GAME = [[3, 1, [[8, 5], [6, 5]]], [6, 1, [[12, 18], [17, 18]]], [1, 6, [[8, 7], [13, 7]]], [4, 6, [[12, 16], [12, 18]]],
+    [2, 2, [[24, 22], [24, 22], [6, 4], [6, 4]]], [5, 2, [[1, 3], [3, 8]]], [4, 5, [[25, 21], [13, 8]]], [2, 3, [[0, 3], [1, 3]]],
+    [1, 3, [[22, 21], [8, 5]]], [4, 1, [[16, 20], [19, 20]]]];
+
+  const svg = document.getElementById('game'), pause = document.getElementById('pause');
+  let playing = !still, inView = true, wake = () => {};
+  const ready = async (ms) => {
+    await wait(ms);
+    while (!playing || !inView || document.hidden) await new Promise((go) => { wake = go; });
+  };
+  const label = () => { pause.textContent = playing ? 'Pause' : 'Play'; };
+  pause.onclick = () => { playing = !playing; label(); wake(); };
+  document.addEventListener('visibilitychange', () => wake());
+  const gameWatch = new IntersectionObserver(([seen]) => { inView = seen.isIntersecting; wake(); });
+  gameWatch.observe(svg);
+  label();
+
+  const play = async () => {
+    for (;;) {
+      const { layer, move } = setUp(svg, START);
+      layer.insertAdjacentHTML('beforebegin', '<g></g>');
+      const dice = layer.previousElementSibling;
+      svg.style.opacity = 1;
+      await ready(700);
+      for (const [a, b, moves] of GAME) {
+        dice.innerHTML = die(W / 2 - 92, a) + die(W / 2 + 92, b);
+        await ready(1000);
+        for (const [from, to] of moves) { move(from, to); await ready(620); }
+        await ready(650);
+      }
+      await ready(2200);
+      svg.style.opacity = 0;
+      await wait(450);
+    }
+  };
+  play();
+
+  // The three boards: wipe to the next one every few seconds until someone picks one.
+  const looks = document.getElementById('looks'), buttons = [...document.querySelectorAll('#pick button')];
+  const pictures = [...looks.children].reverse();
+  let shown = 0, looking = false, picked = still;
+  const show = (i) => {
+    if (i === shown) return;
+    shown = i;
+    pictures.forEach((picture) => picture.classList.remove('on'));
+    looks.append(pictures[i]);
+    pictures[i].classList.add('on');
+    buttons.forEach((button, k) => button.setAttribute('aria-pressed', k === i));
+    document.getElementById('says').textContent = buttons[i].dataset.says;
+  };
+  buttons.forEach((button, i) => { button.onclick = () => { picked = true; show(i); }; });
+  setInterval(() => { if (looking && !picked && !document.hidden) show((shown + 1) % 3); }, 3500);
+  const looksWatch = new IntersectionObserver(([seen]) => { looking = seen.isIntersecting; }, { threshold: .6 });
+  looksWatch.observe(looks);
+
+  const levels = document.querySelector('.levels');
+  const levelWatch = new IntersectionObserver(([seen]) => { if (seen.isIntersecting) { levels.classList.add('seen'); levelWatch.disconnect(); } }, { threshold: .3 });
+  levelWatch.observe(levels);
 }
 </script>
 </body>
