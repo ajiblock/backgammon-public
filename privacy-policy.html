@@ -45,12 +45,37 @@
             <td>PostHog</td>
         </tr>
         <tr>
-            <td>App version and build number</td>
+            <td>Recordings of the App's own screen while you play, with typed text hidden (not on every device)</td>
+            <td>Finding and fixing problems with the board and menus</td>
+            <td>PostHog</td>
+        </tr>
+        <tr>
+            <td>App version, device model, system version, language and region</td>
+            <td>Product analytics and bug fixing</td>
+            <td>PostHog, Sentry</td>
+        </tr>
+        <tr>
+            <td>A device ID that Apple creates for our apps only</td>
+            <td>Counting players without knowing who they are</td>
+            <td>PostHog</td>
+        </tr>
+        <tr>
+            <td>IP address, and the approximate location (city or country) it points to</td>
+            <td>Product analytics and bug fixing</td>
+            <td>PostHog, Sentry</td>
+        </tr>
+        <tr>
+            <td>Whether you opened or completed the Expert purchase</td>
             <td>Product analytics</td>
             <td>PostHog</td>
         </tr>
         <tr>
-            <td>Crash reports and error logs</td>
+            <td>Whether an Apple Search Ads ad led to the install, and which one</td>
+            <td>Measuring our own ads</td>
+            <td>PostHog</td>
+        </tr>
+        <tr>
+            <td>Crash reports, error logs and performance data, sometimes with a screenshot of the App</td>
             <td>Bug fixing and stability</td>
             <td>Sentry</td>
         </tr>
@@ -64,22 +89,22 @@
     <h2>Data We Do Not Collect</h2>
     <ul>
         <li>Email addresses, phone numbers, or physical addresses</li>
-        <li>Location data</li>
+        <li>Precise location (the App never asks for it)</li>
         <li>Photos, contacts, or other device data</li>
         <li>Advertising identifiers</li>
-        <li>Financial or payment information</li>
+        <li>Payment details (Apple handles the purchase)</li>
     </ul>
 
     <h2>Third-Party Services</h2>
     <p>The App uses the following third-party services, each with their own privacy policies:</p>
     <ul>
         <li><strong>Apple Game Center</strong> &mdash; Online multiplayer matchmaking and player authentication. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</li>
-        <li><strong>PostHog</strong> &mdash; Anonymous product analytics (gameplay events, screen views). No personally identifiable information is sent. See <a href="https://posthog.com/privacy">PostHog's Privacy Policy</a>.</li>
-        <li><strong>Sentry</strong> &mdash; Crash reporting and error tracking. May include device information and Game Center display name in error reports. See <a href="https://sentry.io/privacy/">Sentry's Privacy Policy</a>.</li>
+        <li><strong>PostHog</strong> &mdash; Product analytics and screen recordings. Players are identified by the device ID above, never by name. Recordings are deleted after 30 days. See <a href="https://posthog.com/privacy">PostHog's Privacy Policy</a>.</li>
+        <li><strong>Sentry</strong> &mdash; Crash reporting and error tracking. Error reports may include device information, your IP address, your Game Center display name and a screenshot of the App. See <a href="https://sentry.io/privacy/">Sentry's Privacy Policy</a>.</li>
     </ul>
 
     <h2>Local Data</h2>
-    <p>Player names and game settings are stored locally on your device and are not transmitted to any server.</p>
+    <p>Player names and game settings are stored on your device. We do not collect them, but a name shown on the board can be visible in a screen recording or an error screenshot.</p>
 
     <h2>Online Multiplayer</h2>
     <p>When you play online, game state (board position, dice rolls, moves) is exchanged between players through Apple's Game Center infrastructure. Your Game Center display name is visible to your opponent.</p>
